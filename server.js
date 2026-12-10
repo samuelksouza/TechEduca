@@ -5,7 +5,7 @@ const express = require("express");
 const cors = require("cors");
 
 // 3 - Importa a conexão com o banco de dados
-const db = require("../db.js");
+const db = require("./db.js");
 
 // 4 - Importar o session que permite gerenciar sessões de usuário
 const session = require("express-session");
@@ -62,11 +62,11 @@ app.post("/cadastro",async (req,res) => {
             // gera o hash da senha com custo 10(mais seguro)
 
         await db.execute("INSERT INTO tb_usuarios(nome,email,senha) VALUES(?,?,?)",
-            [nome,email,senhaHash])
-            // substitui os ? pelos valores reais vindo do form
+            [nome,email,senhaHash]);
+        // substitui os ? pelos valores reais vindo do form
         
-        res.status(201).json({mensagem: "Cadastro realizado com sucesso"})
-            // retorna 201 (criado com sucesso)
+        res.status(201).json({mensagem: "Cadastro realizado com sucesso"});
+        // retorna 201 (criado com sucesso)
     
     } catch(erro){
         // Retorna 500 se o servidor não conseguir cadastrar
@@ -83,4 +83,4 @@ app.post("/login",(req,res) => {
     // Depois disso, o servidor fica "ouvindo" por novas mensagens
     app.listen(3000, ()=>{
         console.log("Sevidor rodando em http://localhost:3000");
-    });""
+    });
