@@ -18,7 +18,7 @@ let cursos = []; // aqui vai ficar a lista carregada do JSON
 ============================== */
 async function carregarCursos(){
     // busca o arquivo cursos.json (como se fosse uma mini API)
-    const resposta = await fetch("../DATA/cursos.json");
+    const resposta = await fetch("../Data/cursos.json");
 
     // transforma o JSON em dados que o JS entende
     cursos = await resposta.json();
@@ -44,7 +44,7 @@ function renderizarCursos(lista){
 
         // coloca o conteúdo dentro do CARD de Curso
         card.innerHTML = `
-        <a class="curso" href="../Pages/detalhes-curso.html">
+        <a class="curso" href="../Pages/detalhes-cursos.html">
             <h3>${curso.titulo}</h3>
             <img src="${curso.img}">
             <p>${curso.descricao}</p>
