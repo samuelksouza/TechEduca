@@ -1,5 +1,5 @@
 const formCadastro = document.getElementById("formCadastro");
-
+const mensagem = document.getElementById("")
 // Cria uma variável para receber a URL da Requisição API
 const API_URL = "http://localhost:3000";
 // use localhost para desenvolvimento local
